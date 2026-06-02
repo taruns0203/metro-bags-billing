@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metro Bags Billing | Bill History</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="history">
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Saved Bills</p>
+          <h1>Bill History</h1>
+        </div>
+        <a class="btn btn-primary" href="index.html#create-bill">Create Bill</a>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading compact-heading">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2>Search Bills</h2>
+          </div>
+          <div class="history-search">
+            <label class="search-field">
+              <span>Estimate number</span>
+              <input type="search" id="estimateSearch" placeholder="EST-2026-0001">
+            </label>
+            <label class="search-field">
+              <span>Party name</span>
+              <input type="search" id="partySearch" placeholder="Rajesh Ji">
+            </label>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>Estimate No</th>
+                <th>Date</th>
+                <th>Party Name</th>
+                <th>Transport</th>
+                <th>Grand Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="6" class="empty-state">No saved bills found.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="printArea" aria-hidden="true"></div>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/history.js" defer></script>
+</body>
+</html>

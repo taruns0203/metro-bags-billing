@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metro Bags Billing | Create Bill</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="bill">
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Billing Workspace</p>
+          <h1>Create Bill</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="newBillBtn">New Bill</button>
+          <button type="button" class="btn btn-primary" id="saveBillBtn">Save Bill</button>
+        </div>
+      </header>
+
+      <section class="dashboard-grid" id="dashboard" aria-label="Dashboard summary">
+        <article class="metric-card">
+          <span>Total Bills</span>
+          <strong id="metricBills">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Total Sales</span>
+          <strong id="metricSales">Rs. 0.00</strong>
+        </article>
+        <article class="metric-card">
+          <span>Parties</span>
+          <strong id="metricParties">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Next Estimate</span>
+          <strong id="metricEstimate">EST-2026-0001</strong>
+        </article>
+      </section>
+
+      <section class="panel" id="create-bill">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Screen 1</p>
+            <h2>Bill Creation</h2>
+          </div>
+          <p class="muted">Party, item, tax, and packing details are saved locally in this browser.</p>
+        </div>
+
+        <form id="billForm" novalidate>
+          <div class="form-grid bill-grid">
+            <label class="field">
+              <span>Party Name</span>
+              <input type="text" id="partyName" list="partyOptions" placeholder="Search or enter party name" autocomplete="off" required>
+              <datalist id="partyOptions"></datalist>
+            </label>
+
+            <label class="field field-wide">
+              <span>Address</span>
+              <textarea id="address" rows="3" placeholder="Party address" required></textarea>
+            </label>
+
+            <label class="field">
+              <span>Estimate Number</span>
+              <input type="text" id="estimateNo" readonly>
+            </label>
+
+            <label class="field">
+              <span>Transport</span>
+              <input type="text" id="transport" placeholder="Transport name">
+            </label>
+
+            <label class="field">
+              <span>Date</span>
+              <input type="date" id="billDate" required>
+            </label>
+          </div>
+
+          <div class="section-split">
+            <section class="sub-panel item-entry" aria-labelledby="itemEntryTitle">
+              <div class="sub-panel-heading">
+                <h3 id="itemEntryTitle">Item Entry</h3>
+                <p class="muted">Select an item to auto-fill rate and discount.</p>
+              </div>
+
+              <div class="item-form-grid">
+                <label class="field">
+                  <span>Item Name</span>
+                  <select id="itemSelect" required>
+                    <option value="">Select item</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Quantity</span>
+                  <input type="number" id="qty" min="1" step="1" placeholder="0">
+                </label>
+
+                <label class="field">
+                  <span>Rate Per Item</span>
+                  <input type="number" id="rate" min="0" step="0.01" placeholder="0.00">
+                </label>
+
+                <label class="field">
+                  <span>Discount %</span>
+                  <input type="number" id="discount" min="0" max="100" step="0.01" placeholder="0">
+                </label>
+
+                <label class="field">
+                  <span>Total</span>
+                  <input type="text" id="itemTotal" readonly value="Rs. 0.00">
+                </label>
+              </div>
+
+              <div class="button-row">
+                <button type="button" class="btn btn-primary" id="addItemBtn">Add Item</button>
+                <button type="button" class="btn btn-secondary" id="updateItemBtn" disabled>Update Item</button>
+                <button type="button" class="btn btn-danger" id="removeItemBtn" disabled>Remove Item</button>
+              </div>
+            </section>
+
+            <aside class="sub-panel totals-panel" aria-label="Bill totals">
+              <div class="sub-panel-heading">
+                <h3>Bill Totals</h3>
+                <p class="muted">Totals update automatically.</p>
+              </div>
+
+              <label class="field">
+                <span>Packing Charges</span>
+                <input type="number" id="packingCharges" min="0" step="0.01" value="0">
+              </label>
+
+              <label class="field">
+                <span>GST %</span>
+                <input type="number" id="gstPercent" min="0" max="100" step="0.01" value="0">
+              </label>
+
+              <div class="totals-list">
+                <div><span>Sub Total</span><strong id="subTotal">Rs. 0.00</strong></div>
+                <div><span>Total Discount</span><strong id="totalDiscount">Rs. 0.00</strong></div>
+                <div><span>Packing Charges</span><strong id="packingTotal">Rs. 0.00</strong></div>
+                <div><span>GST</span><strong id="gstTotal">Rs. 0.00</strong></div>
+                <div class="grand"><span>Grand Total</span><strong id="grandTotal">Rs. 0.00</strong></div>
+              </div>
+            </aside>
+          </div>
+        </form>
+
+        <div class="table-wrap bill-table-wrap">
+          <table class="data-table" id="billItemsTable">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Item Name</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Discount %</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="6" class="empty-state">No items added yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="invoice-actions">
+          <button type="button" class="btn btn-secondary" id="previewBillBtn">Preview Bill</button>
+          <button type="button" class="btn btn-primary" id="printBillBtn">Print Bill</button>
+          <button type="button" class="btn btn-strong" id="downloadPdfBtn">Download PDF</button>
+        </div>
+      </section>
+
+      <section class="panel" id="settings">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Settings</p>
+            <h2>Company Defaults</h2>
+          </div>
+          <p class="muted">Used on new bills and invoice print headers.</p>
+        </div>
+
+        <form id="settingsForm" class="form-grid settings-grid" novalidate>
+          <label class="field">
+            <span>Company Name</span>
+            <input type="text" id="companyName" required>
+          </label>
+          <label class="field">
+            <span>Tagline</span>
+            <input type="text" id="companyTagline">
+          </label>
+          <label class="field field-wide">
+            <span>Company Address</span>
+            <textarea id="companyAddress" rows="2"></textarea>
+          </label>
+          <label class="field">
+            <span>Default Packing Charges</span>
+            <input type="number" id="defaultPacking" min="0" step="0.01">
+          </label>
+          <label class="field">
+            <span>Default GST %</span>
+            <input type="number" id="defaultGst" min="0" max="100" step="0.01">
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="previewModal" hidden>
+    <div class="modal-backdrop" data-close-preview></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <div class="modal-header">
+        <h2 id="previewTitle">Bill Preview</h2>
+        <button type="button" class="icon-btn" data-close-preview aria-label="Close preview">x</button>
+      </div>
+      <div class="modal-body" id="previewContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-preview>Close</button>
+        <button type="button" class="btn btn-primary" id="modalPrintBtn">Print Bill</button>
+        <button type="button" class="btn btn-strong" id="modalPdfBtn">Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea" aria-hidden="true"></div>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/bill.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" async></script>
+</body>
+</html>

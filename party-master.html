@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metro Bags Billing | Party Master</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="parties">
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Master Data</p>
+          <h1>Party Master</h1>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Screen 3</p>
+            <h2>Manage Parties</h2>
+          </div>
+          <p class="muted">Party address and transport auto-fill on the bill screen.</p>
+        </div>
+
+        <form id="partyForm" class="form-grid party-grid" novalidate>
+          <input type="hidden" id="partyId">
+          <label class="field">
+            <span>Party Name</span>
+            <input type="text" id="partyNameInput" placeholder="Rajesh Ji" required>
+          </label>
+          <label class="field">
+            <span>Transport</span>
+            <input type="text" id="partyTransport" placeholder="NAG">
+          </label>
+          <label class="field field-wide">
+            <span>Address</span>
+            <textarea id="partyAddress" rows="3" placeholder="Subji Mandi" required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="savePartyBtn">Add Party</button>
+            <button type="button" class="btn btn-secondary" id="cancelPartyEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading compact-heading">
+          <div>
+            <p class="eyebrow">Parties</p>
+            <h2>Saved Party List</h2>
+          </div>
+          <label class="search-field">
+            <span>Search parties</span>
+            <input type="search" id="partySearch" placeholder="Search party or transport">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="partiesTable">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Party Name</th>
+                <th>Address</th>
+                <th>Transport</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" class="empty-state">No parties found.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/party-master.js" defer></script>
+</body>
+</html>
